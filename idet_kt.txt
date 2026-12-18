@@ -1,0 +1,824 @@
+# IDET – Important Document Expiry Tracker
+
+## 1. Project Introduction
+
+**IDET (Important Document Expiry Tracker)** is a web-based application developed to help users manage important documents and keep track of their expiry dates.
+
+People commonly have documents such as driving licenses, passports, vehicle insurance documents, certificates, identity documents, and other records that have specific validity periods. Forgetting to renew these documents can cause inconvenience, financial penalties, or interruption of services.
+
+IDET provides a centralized platform where users can store document information, upload document files, monitor expiry dates, receive reminders, view upcoming expirations, and get AI-based renewal assistance.
+
+The system combines document management, expiry tracking, notifications, calendar integration, and AI features into a single application.
+
+---
+
+## 2. Problem Statement
+
+Managing multiple documents manually is difficult because users may not remember:
+
+- Which documents they have.
+- Where the documents are stored.
+- When each document expires.
+- When they should start the renewal process.
+- Whether a document has already expired.
+
+Traditional methods such as maintaining dates in notebooks, spreadsheets, or phone reminders require manual effort and may easily be forgotten.
+
+Therefore, a centralized automated system is required to manage documents and notify users before important documents expire.
+
+---
+
+## 3. Objectives
+
+The major objectives of IDET are:
+
+1. To provide a centralized platform for managing important documents.
+2. To store document details securely.
+3. To allow users to upload document files.
+4. To track document expiry dates automatically.
+5. To identify documents that are approaching expiry.
+6. To send reminders before expiry.
+7. To integrate expiry information with Google Calendar.
+8. To provide AI-based renewal assistance.
+9. To provide voice-based interaction.
+10. To provide a simple dashboard for monitoring document status.
+11. To support CSV import and export.
+12. To protect users' documents and personal information.
+
+---
+
+## 4. Proposed Solution
+
+IDET provides a complete lifecycle-management solution for important documents.
+
+The basic process is:
+
+**Login → Add Document → Upload File → Set Expiry Date → Store Information → Track Expiry → Send Reminder → Renew Document**
+
+The application continuously uses the stored expiry information to determine which documents are active, approaching expiry, or expired.
+
+---
+
+## 5. System Workflow
+
+The overall workflow is:
+
+1. The user opens the IDET application.
+2. The user authenticates using Google authentication.
+3. The user enters the dashboard.
+4. The user adds a document.
+5. The user enters document details and expiry date.
+6. The document file can be uploaded.
+7. Document metadata is stored in the database.
+8. The uploaded file is stored using cloud storage.
+9. The system monitors the expiry date.
+10. When the expiry date approaches, the system generates reminders.
+11. Notifications can be delivered through supported notification mechanisms.
+12. The user can view upcoming expiries through the dashboard and calendar.
+13. The user can use AI assistance for renewal-related guidance.
+14. The user can update or delete documents when required.
+
+---
+
+## 6. Major Features
+
+### 6.1 User Authentication
+
+Users can securely access the application using authentication.
+
+Google OAuth is used through Supabase Authentication.
+
+### 6.2 Document Management
+
+Users can:
+
+- Add documents.
+- View documents.
+- Edit document details.
+- Delete documents.
+- Categorize documents.
+- Upload document files.
+
+### 6.3 Expiry Date Tracking
+
+Each document can have an expiry date.
+
+The application uses this date to determine the current status of the document.
+
+Possible states include:
+
+- Active
+- Expiring Soon
+- Expired
+
+### 6.4 Dashboard
+
+The dashboard provides an overview of the user's documents.
+
+It can show information such as:
+
+- Total documents.
+- Active documents.
+- Documents expiring soon.
+- Expired documents.
+- Upcoming expiry dates.
+
+### 6.5 Email Notifications
+
+The application can send email reminders before important documents expire.
+
+The notification system can use predefined reminder periods such as:
+
+- 30 days before expiry.
+- 7 days before expiry.
+
+### 6.6 Google Calendar Integration
+
+Document expiry information can be integrated with Google Calendar so users can see important expiry events alongside their other calendar activities.
+
+### 6.7 AI Renewal Assistant
+
+The AI Renewal Assistant provides intelligent guidance related to document renewal.
+
+For example, if a document is approaching expiry, the assistant can inform the user that renewal should be started and provide general guidance.
+
+The AI functionality uses an AI API such as the OpenAI API.
+
+### 6.8 AI Voice Assistant
+
+The application also includes voice-based interaction capabilities, allowing users to interact with the assistant through voice.
+
+### 6.9 Web Push Notifications
+
+The system can provide browser-based push notifications for important document events.
+
+### 6.10 Sound Alerts
+
+Sound alerts can be used to make important expiry notifications more noticeable.
+
+### 6.11 Calendar View
+
+The calendar interface provides a visual representation of document expiry dates.
+
+### 6.12 CSV Import and Export
+
+Users can import document information from CSV files and export their stored document information when required.
+
+---
+
+## 7. Project Modules
+
+The application can be divided into several major modules.
+
+### Module 1 – Authentication
+
+Responsible for:
+
+- User login.
+- User sessions.
+- Google authentication.
+- Access control.
+
+### Module 2 – Document Management
+
+Responsible for:
+
+- Creating documents.
+- Updating documents.
+- Deleting documents.
+- Viewing documents.
+- Categorizing documents.
+
+### Module 3 – File Management
+
+Responsible for:
+
+- Uploading files.
+- Storing files.
+- Retrieving files.
+- Managing file references.
+
+### Module 4 – Expiry Management
+
+Responsible for:
+
+- Storing expiry dates.
+- Checking expiry status.
+- Identifying upcoming expirations.
+- Identifying expired documents.
+
+### Module 5 – Notification Management
+
+Responsible for:
+
+- Generating reminders.
+- Sending email notifications.
+- Supporting push notifications.
+- Providing sound alerts.
+
+### Module 6 – Calendar Integration
+
+Responsible for connecting document expiry information with Google Calendar.
+
+### Module 7 – AI Assistant
+
+Responsible for providing AI-based renewal assistance and voice interaction.
+
+### Module 8 – Data Import and Export
+
+Responsible for CSV-based data transfer.
+
+---
+
+## 8. Frontend Architecture
+
+The frontend is developed using:
+
+- React
+- TypeScript
+- Vite
+- React Router
+
+The frontend is responsible for providing the user interface and communicating with the backend and external services.
+
+Important frontend areas include:
+
+- Login page.
+- Dashboard.
+- Document list.
+- Document creation form.
+- Document details.
+- Calendar.
+- Notification interface.
+- AI assistant.
+- Settings.
+
+React components are used to divide the interface into reusable sections.
+
+React Router is used to manage navigation between application pages.
+
+---
+
+## 9. Backend Architecture
+
+The backend is developed using:
+
+- Node.js
+- Express.js
+- TypeScript
+
+The backend acts as an intermediary between the frontend, database, storage system, and external APIs.
+
+The backend can handle:
+
+- Authentication-related operations.
+- Document operations.
+- Database operations.
+- File-related operations.
+- Notification processing.
+- API communication.
+- AI service communication.
+
+A typical request flow is:
+
+**Frontend → Backend API → Database/External API → Backend → Frontend**
+
+---
+
+## 10. Database
+
+IDET uses **Supabase PostgreSQL** as its database.
+
+The database stores structured information about users and documents.
+
+A document record can contain information such as:
+
+- Document ID.
+- User ID.
+- Document name.
+- Category.
+- Document number.
+- Issue date.
+- Expiry date.
+- File reference.
+- Description.
+- Created timestamp.
+- Updated timestamp.
+
+The database allows the application to retrieve and update document information efficiently.
+
+---
+
+## 11. File Storage
+
+Document files are stored using **Supabase Storage**.
+
+The database stores metadata and references associated with the uploaded files, while the actual files are maintained in cloud storage.
+
+Supported file formats in the project include:
+
+- PDF
+- JPG
+- PNG
+
+The project uses a file-size limit to prevent unnecessarily large uploads.
+
+---
+
+## 12. Authentication and Authorization
+
+IDET uses **Supabase Authentication** with Google OAuth.
+
+The authentication process is:
+
+**User → Google Login → Authentication Provider → Supabase Auth → Application**
+
+After successful authentication, the application can identify the user and associate their documents with their account.
+
+Authorization is important because users must only be able to access their own documents.
+
+---
+
+## 13. Row Level Security
+
+Supabase PostgreSQL supports **Row Level Security (RLS)**.
+
+RLS policies can be used to restrict database access according to the authenticated user.
+
+For example:
+
+**User A → User A's documents**
+
+**User B → User B's documents**
+
+This prevents one user from directly accessing another user's document records through the database.
+
+---
+
+## 14. Expiry Tracking System
+
+Expiry tracking is the core functionality of IDET.
+
+When a user creates a document, the expiry date is stored.
+
+The system uses the expiry date to determine the document's status.
+
+For example:
+
+**Document:** Driving License
+
+**Expiry Date:** 30 September 2026
+
+If the current date is sufficiently before the expiry date, the document is considered active.
+
+As the expiry date approaches, the document becomes an upcoming or expiring document.
+
+After the expiry date passes, the document is considered expired.
+
+---
+
+## 15. Notification System
+
+The notification system helps users avoid missing renewal deadlines.
+
+For example:
+
+**30 days before expiry → First reminder**
+
+**7 days before expiry → Second reminder**
+
+Additional notification mechanisms can include:
+
+- Email notifications.
+- Web push notifications.
+- Sound alerts.
+
+The notification system is one of the most important features because it converts the application from a simple document-storage system into an active document-management system.
+
+---
+
+## 16. Gmail API Integration
+
+The Gmail API can be used to send email notifications related to document expiry.
+
+For example:
+
+> Your Driving License will expire soon. Please start the renewal process.
+
+The application communicates with the Gmail service through its API.
+
+This allows important reminders to reach users through email.
+
+---
+
+## 17. Google Calendar API Integration
+
+The Google Calendar API allows document expiry events to be connected with a user's Google Calendar.
+
+For example:
+
+**Event: Driving License Expiry**
+
+**Date: 30 September 2026**
+
+The user can therefore manage document deadlines alongside normal calendar activities.
+
+---
+
+## 18. AI Renewal Assistant
+
+The AI Renewal Assistant is an intelligent feature of IDET.
+
+Its purpose is to provide general assistance related to document renewal.
+
+For example:
+
+**User:** My driving license expires next month. What should I do?
+
+**Assistant:** Your document is approaching expiry. You should check the applicable renewal procedure and begin the renewal process before the expiry date.
+
+The AI assistant can use information about the user's document status to provide contextual guidance.
+
+The project integrates AI functionality through an AI API.
+
+---
+
+## 19. Voice Assistant
+
+The voice assistant provides an alternative interaction method.
+
+Instead of typing every question, the user can interact with the assistant using voice-supported functionality.
+
+The general flow is:
+
+**User Voice → Speech Processing → Assistant → Response**
+
+This improves accessibility and provides a more interactive user experience.
+
+---
+
+## 20. Web Push Notifications
+
+Web push notifications allow the application to notify users through their browser.
+
+For example:
+
+> ⚠️ Your passport expires in 7 days.
+
+Push notifications are useful because users may not always have the IDET webpage open.
+
+---
+
+## 21. Calendar View
+
+The calendar view provides a visual representation of document deadlines.
+
+Users can quickly identify:
+
+- Upcoming expiries.
+- Important dates.
+- Expired documents.
+- Documents requiring attention.
+
+This is more convenient than viewing expiry dates only in a table.
+
+---
+
+## 22. CSV Import and Export
+
+CSV support allows users to transfer document information.
+
+### Import
+
+Users can prepare document information in a CSV file and import it into the application.
+
+### Export
+
+Users can export their document information into a CSV file for backup or external use.
+
+This feature is useful when users have many documents.
+
+---
+
+## 23. API Communication
+
+IDET communicates with different services through APIs.
+
+Major API integrations include:
+
+- Gmail API.
+- Google Calendar API.
+- AI API.
+- Supabase services.
+
+The general API communication process is:
+
+**Frontend → Backend → External API**
+
+The backend processes the response and sends the required information back to the frontend.
+
+---
+
+## 24. Error Handling
+
+Error handling is required to make the application reliable.
+
+Potential errors include:
+
+- Invalid login.
+- Invalid document information.
+- Missing expiry date.
+- Unsupported file type.
+- File too large.
+- Database failure.
+- API failure.
+- Network failure.
+- Invalid CSV data.
+
+The application should provide meaningful error messages instead of failing silently.
+
+---
+
+## 25. Security
+
+Because IDET manages potentially sensitive documents, security is an important requirement.
+
+Security mechanisms include:
+
+- Authentication.
+- Authorization.
+- OAuth.
+- Database Row Level Security.
+- Protected backend operations.
+- Secure file storage.
+- Controlled API access.
+
+API keys and secret credentials should never be exposed in frontend source code or committed directly to GitHub.
+
+Environment variables should be used for sensitive configuration values.
+
+---
+
+## 26. Deployment
+
+The IDET application is deployed using **Render**.
+
+The source code is maintained using GitHub.
+
+The general deployment workflow is:
+
+**Local Development → Git → GitHub → Render → Production Application**
+
+Environment variables required by the application are configured in the deployment environment rather than hard-coded into the source code.
+
+---
+
+## 27. Advantages
+
+The major advantages of IDET are:
+
+1. Centralized document management.
+2. Automated expiry tracking.
+3. Reduced risk of missed renewals.
+4. Email reminders.
+5. Calendar integration.
+6. AI-based renewal assistance.
+7. Voice interaction.
+8. Push notifications.
+9. Calendar-based visualization.
+10. CSV import/export.
+11. Secure user-specific data access.
+12. Cloud-based accessibility.
+
+---
+
+## 28. Limitations
+
+Possible limitations include:
+
+1. Internet connectivity is required for cloud-based functionality.
+2. External APIs may have usage limits.
+3. Notification delivery can depend on external services.
+4. AI-generated guidance should be treated as general assistance rather than official legal or government instructions.
+5. Users are responsible for entering correct document information.
+6. Some external integrations require appropriate API permissions.
+
+---
+
+## 29. Future Enhancements
+
+Possible future improvements include:
+
+- OCR-based automatic document data extraction.
+- Automatic expiry-date detection from uploaded documents.
+- Mobile application.
+- WhatsApp or SMS notifications where supported.
+- More AI-powered renewal workflows.
+- Automatic identification of document types.
+- Multi-language support.
+- Family document management.
+- Advanced analytics.
+- More external calendar integrations.
+- Government-service integration where officially supported.
+
+---
+
+## 30. Why IDET Uses AI
+
+Traditional expiry trackers only notify users about dates.
+
+IDET adds AI to make the system more intelligent.
+
+The AI can help users understand:
+
+- Which documents need attention.
+- What documents are approaching expiry.
+- What general renewal steps may be relevant.
+- How to prioritize upcoming renewals.
+
+Therefore, AI changes the system from a simple reminder application into a more intelligent document-management assistant.
+
+---
+
+## 31. Complete Technology Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Custom CSS
+
+### Backend
+
+- Node.js
+- Express.js
+- TypeScript
+
+### Database
+
+- PostgreSQL
+- Supabase
+
+### Storage
+
+- Supabase Storage
+
+### Authentication
+
+- Supabase Auth
+- Google OAuth
+
+### External APIs
+
+- Gmail API
+- Google Calendar API
+- OpenAI API
+
+### Deployment
+
+- Render
+
+### Version Control
+
+- Git
+- GitHub
+
+---
+
+## 32. Complete Project Architecture
+
+The high-level architecture can be represented as:
+
+**User**
+
+↓
+
+**React + TypeScript Frontend**
+
+↓
+
+**Node.js + Express Backend**
+
+↓
+
+**Supabase**
+
+↙️　　　　　　　　　↘️
+
+**PostgreSQL**　　　 **Supabase Storage**
+
+The application can also communicate with:
+
+**Gmail API → Email Notifications**
+
+**Google Calendar API → Calendar Events**
+
+**OpenAI API → AI Assistance**
+
+---
+
+## 33. Complete Example
+
+Consider a user who has a driving license.
+
+The user logs into IDET and adds:
+
+**Document Name:** Driving License
+
+**Category:** Identity / Transport
+
+**Expiry Date:** 30 September 2026
+
+The system stores the document information and uploaded file.
+
+As the expiry date approaches, the system identifies the document as requiring attention.
+
+The user receives a reminder.
+
+The user can then open the application, view the document, check its expiry date, add the date to Google Calendar, and use the AI Renewal Assistant for general renewal guidance.
+
+After renewal, the user can update the document with the new expiry date.
+
+This demonstrates the complete document lifecycle.
+
+---
+
+## 34. Frequently Asked Questions
+
+### Q1. What is IDET?
+
+IDET stands for Important Document Expiry Tracker. It is a web application for managing documents and tracking their expiry dates.
+
+### Q2. What problem does IDET solve?
+
+It helps users avoid forgetting important document expiry and renewal dates.
+
+### Q3. What database does IDET use?
+
+IDET uses PostgreSQL through Supabase.
+
+### Q4. Where are uploaded documents stored?
+
+Uploaded document files are stored using Supabase Storage.
+
+### Q5. How does authentication work?
+
+The application uses Supabase Authentication with Google OAuth.
+
+### Q6. What is the main feature of IDET?
+
+The main feature is automated tracking of document expiry dates and reminders before expiry.
+
+### Q7. Which APIs are integrated?
+
+The project integrates services such as Gmail API, Google Calendar API, and an AI API.
+
+### Q8. Why is Google Calendar used?
+
+It allows users to manage document expiry dates as calendar events.
+
+### Q9. Why is AI used?
+
+AI provides intelligent assistance related to document renewal and user questions.
+
+### Q10. What is RLS?
+
+RLS stands for Row Level Security. It restricts database records so users can access only the data they are authorized to access.
+
+### Q11. Where is the application deployed?
+
+The application is deployed using Render.
+
+### Q12. Which technologies are used for the frontend?
+
+React, TypeScript, Vite, and React Router.
+
+### Q13. Which technologies are used for the backend?
+
+Node.js, Express.js, and TypeScript.
+
+### Q14. What happens when a document expires?
+
+The system identifies the document as expired and displays its status to the user.
+
+### Q15. What is the main advantage of IDET?
+
+It combines document management, expiry tracking, automated notifications, calendar integration, and AI assistance in one platform.
+
+---
+
+## 35. Summary
+
+IDET is an important document management and expiry tracking platform.
+
+The system allows users to securely manage their documents, upload files, store document information, track expiry dates, receive reminders, integrate expiry dates with Google Calendar, and use AI-based assistance.
+
+The project uses **React and TypeScript** for the frontend, **Node.js and Express** for the backend, **Supabase PostgreSQL** for database management, **Supabase Storage** for files, and external APIs for email, calendar, and AI functionality.
+
+The overall goal of IDET is simple:
+
+**Store important documents → Track expiry dates → Remind users → Help with renewal → Prevent missed deadlines.**
+
+This Knowledge Transfer document can be used as the primary knowledge source for building a **RAG (Retrieval-Augmented Generation) system** for the next stage of the assignment.
